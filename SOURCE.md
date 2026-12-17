@@ -1,13 +1,13 @@
-# 2.2.0 源码交付
+# 2.2.1 源码交付
 
-[下载冻结的产品源码 ZIP](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/download/v2.2.0/Luke-PDF-Editor-2.2.0-source.zip)，并用同一 Release 的 `SHA256SUMS.txt` 校验。逐文件清单另见 `source-manifest.json`（覆盖归档内除自身以外的每个条目），导出范围见压缩包内 `SOURCE-SNAPSHOT.md`。[上一版 2.1.1 快照](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/tag/v2.1.1)、2.1.0 及更早的独立保留，不覆盖。
+[下载冻结的产品源码 ZIP](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/download/v2.2.1/Luke-PDF-Editor-2.2.1-source.zip)，并用同一 Release 的 `SHA256SUMS.txt` 校验。逐文件清单另见 `source-manifest.json`（覆盖归档内除自身以外的每个条目），导出范围见压缩包内 `SOURCE-SNAPSHOT.md`。[上一版 2.2.0 快照](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/tag/v2.2.0)、2.1.1 及更早的独立保留，不覆盖。
 
 ## 它对应什么
 
 - 上游：[storytold/pdfcraft](https://github.com/storytold/pdfcraft)，基线标签 `v0.23.2`（`1955e563`，「Merge pull request #8927 from storytold/hotfix/pdfcraft-0.23.2-candidate」）。
-- 产品：鲁科 PDF 编辑器 2.2，构建/安装版本 2.2.0。本版把整棵产品树从上游 `v0.21.1` 抬到 `v0.23.2`（跨 v0.22.0 / v0.23.0 / v0.23.1 / v0.23.2 共 1,739 个上游提交），并按上游 11 月的新 zh-hans 语料重补简体中文界面（`crates/ui-egui/src/i18n/luke.tsv` 追加 159 条，覆盖报告 `0 missing / 23 kept in English`）。
-- 二进制来自含未提交改动的工作树，验收后原字节保留；源码 ZIP 是交付时冻结的产品工作树（产品树 HEAD `8fd6e7081`），与构建输入同源，但不是本渠道仓库某次提交的构建产物。构建 MSI 之后只有 `packaging/luke-windows/verify-payload.ps1` 一个**非载荷脚本**被修（固定 UTF-8 控制台编码，否则中文 profile 路径会把 OCR 状态 JSON 写坏），该文件不在安装包载荷内。
-- 未声称字节级可复现构建。渠道 `v2.2.0` 标签只固定发行说明与索引，不是产品源码提交。GitHub 自动生成的 “Source code” 仅含渠道文件；**编译请取上述显式 source.zip 资产**。
+- 产品：鲁科 PDF 编辑器 2.2，构建/安装版本 2.2.1。本版不换基座，仍基于上游 `v0.23.2`；改动集中在补齐简体中文界面（`crates/ui-egui/src/i18n/luke.tsv` 追加 1,684 条、`luke-override.tsv` 新增 3 条，覆盖报告 `0 missing / 25 kept in English`）。
+- 二进制由干净工作树的产品树提交 `6a7e21ba5` 构建（`build-info.json` 记录 `dirtyWorkingTree false`）；源码 ZIP 是验收时冻结的产品工作树（产品树 HEAD `75e39cde2`），比构建提交多一条测试断言修正 `crates/ui-egui/tests/it/look_review.rs`（不在安装包载荷内），其余与构建输入同源；它不是本渠道仓库某次提交的构建产物。
+- 未声称字节级可复现构建。渠道 `v2.2.1` 标签只固定发行说明与索引，不是产品源码提交。GitHub 自动生成的 “Source code” 仅含渠道文件；**编译请取上述显式 source.zip 资产**。
 
 ## 包含与排除
 
@@ -15,9 +15,7 @@
 
 ## 依赖变化
 
-本版是整基座替换，依赖面随之整体更新：`craft-libs` 从 rev `787a7a0` 更新到 `9888a58`，`craft-i18n` 语料按 `craft-i18n.rev`（`866aff71`）重新整目录取得（此前本地副本缺 11 月新增语言、`az` 与 `photocraft`/`texturecraft` 两张表）。锁文件随源码包一并交付。
-
-另需说明：抬版时本轮曾整份取用上游的 `Cargo.lock`，丢掉了两个本仓专有包（`luke-thumbnail-provider`、`pdfcraft-luke-review`）。二者都是 workspace 成员，锁文件缺它们时 `cargo build --locked` 会失败；补齐后的锁文件已随本版提交，`--locked` 全量门禁通过。
+本版不换基座，依赖与 2.2.0 相同：`craft-libs` rev `9888a58`，`craft-i18n` 语料按 `craft-i18n.rev`（`866aff71`）取得。锁文件随源码包一并交付。
 
 构建遵循源码中的 Cargo 工具链及打包说明。完整发行还依赖固定版本的开放字体输入、craft-i18n 语料目录（`CRAFT_I18N_DIR`，缺失会直接构建失败而不是打出纯英文界面）和本机 Windows/WiX 构建环境；不会把系统字体复制进源码包。离线 OCR 模型的获取/许可见打包文档和归因表。源码归档不等于完整依赖离线镜像。
 
