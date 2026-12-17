@@ -5,15 +5,15 @@
   "platform": "windows-x86_64",
   "channel": "stable",
   "latest": {
-    "version": "2.2.0",
-    "tag": "v2.2.0",
-    "release_url": "https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/tag/v2.2.0",
+    "version": "2.2.1",
+    "tag": "v2.2.1",
+    "release_url": "https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/tag/v2.2.1",
     "assets": [
       {
-        "name": "Luke-PDF-Editor-2.2.0-x64.msi",
-        "size": 100421632,
-        "sha256": "617ed7fa2cc625f5f66eca80323de4804090e45fe7e1ff1a30fae6475a2e5383",
-        "url": "https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/download/v2.2.0/Luke-PDF-Editor-2.2.0-x64.msi"
+        "name": "Luke-PDF-Editor-2.2.1-x64.msi",
+        "size": 100458496,
+        "sha256": "dd7df9768a112c0a1bb976cdf39a0cd476b50a03d6160860d1130ed0e501ed6a",
+        "url": "https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/download/v2.2.1/Luke-PDF-Editor-2.2.1-x64.msi"
       }
     ]
   },
