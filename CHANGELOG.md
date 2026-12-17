@@ -1,5 +1,14 @@
 # 鲁科 PDF 编辑器发行记录
 
+## 2.2.1 — 2026-12-17 — 公开预览
+
+- **把简体中文界面补彻底**：不换基座，仍是上游 `v0.23.2`（`1955e563`），产品行为与 2.2.0 一致，本版只改界面文案。上游 zh-hans 语料里还缺 1,684 条界面字符串的中文行（工具栏、面板、对话框与命令文案；没有行界面就显示英文），本版逐条补齐、追加进 `crates/ui-egui/src/i18n/luke.tsv`（累计 3,249 行）。另有 3 条上游有行却把英文原文抄成译文，新增进 `luke-override.tsv`：`Executive`→行政纸、`Backspace`→退格，以及受保护文件的打开提示「“{name}”受保护。请输入密码以打开。」。
+- **代码硬编码英文接入翻译系统**：工具栏抽屉与提示框的命令标题（`commands/catalog.rs`，支持运行时切换语言）、工具抽屉的 26 个分组名（`hotbar.rs`），以及状态栏（当前页 / 缩放 / 页面显示，`chrome/view_rail.rs`）、脚本对话框（`script_dialog.rs`）、内容工具（`tools/content_ui.rs`）与 Look 审读面板（`look_review.rs`）里直接写在代码中的英文提示。改完后缺译报告为 **`0 missing` / 25 kept in English**：保留的 25 条是记号、产品名、按键名（Ctrl / Shift / Esc…）、纸张与色彩代号（A4 / CMYK / sRGB…）和程序占位样例，不是漏翻。
+- **归因与资产**：`ATTRIBUTION.toml` 中 `luke.tsv` 与 `luke-override.tsv` 的 SHA-256 已随内容更新，`cargo xtask assets --write` 重新登记（143 个仓库资产、24 个依赖自带、22 个构建时抓取），`xtask assets` 检查通过。
+- **版本位点**：`FILE_VERSION` 2.2.0.0 → 2.2.1.0、`PRODUCT_BUILD_VERSION` 2.2.0 → 2.2.1、MSI `Product`/`UpgradeVersion` 2.2.1、更新检查 User-Agent 2.2.1；产品显示版本仍是 2.2，开始菜单与快捷方式名仍是「鲁科 PDF 编辑器 2.2」，安装目录仍是 `Luke PDF Editor 2`，MajorUpgrade 检测低于 2.2.1 的旧版（含 2.2.0）。两个 exe 实测 `FileVersion 2.2.1.0` / `ProductVersion 2.2` / `ProductName 鲁科 PDF 编辑器`。
+- **门禁**：全量测试 **147 个测试程序 / 9,382 项通过 / 1 失败 / 45 忽略**；唯一的失败 `editing::format_panel_shows_selection_size_and_updates_after_font_applied` 是并行负载下偶发，单独复跑通过；首轮全量里 `apps/pdfcraft-cli` 的 2 项 `cpu_override` 失败，是因为在仓库外调用 cargo 时未加载仓库 `.cargo/config.toml` 的 `AWS_LC_SYS_CFLAGS`，显式设置后转绿，不是产品回归。界面集成测试 `-p pdfcraft-ui-egui --test it` 随后完整重跑 **1,632 项通过 / 0 失败 / 9 忽略**；`cargo fmt --all -- --check`、`cargo xtask assets` 退出 0。`clippy --workspace --all-targets` 仍红，告警全部位于与上游 `v0.23.2` 逐字节相同的文件（本机 rustc 比上游发版时严），按既有判据不改上游文件。
+- **安装包与源码**：`build.ps1` 源码契约与 MSI 表契约 PASS（30 个载荷文件），`verify-payload.ps1` 30 个文件哈希一致且内置 CLI 可启动、离线模型可发现，免安装包 33 个归档文件哈希全一致、`test-portable.ps1` 9 项全 PASS。源码快照冻结产品树提交 `75e39cde2`（比构建提交 `6a7e21ba5` 多一条测试断言修正 `crates/ui-egui/tests/it/look_review.rs`，不在安装包载荷内），归档 2,003 条目、清单 2,002 文件。**未在本机实测安装/升级/卸载与缩略图生命周期**（构建环境不允许提权启动安装程序）；未签名，不自动下载或安装。
+
 ## 2.2.0 — 2026-12-13 — 公开预览
 
 - **换大基座**：产品树从官方 PdfCraft `v0.21.1` 抬到 `v0.23.2`（跨 v0.22.0 / v0.23.0 / v0.23.1 / v0.23.2 共 1,739 个上游提交）。2.1.x 仍是「锁定基座 + 逐条移植」，本版把整棵源码树换到新基线上，上游这几版的修复与功能随基座进入；相对上游 `v0.23.2` 的分叉面为 274 个文件（171 增 / 90 改 / 13 删，`--ignore-cr-at-eol` 计）。
