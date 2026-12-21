@@ -2,17 +2,18 @@
 
 基于 [PdfCraft](https://github.com/storytold/pdfcraft) 的中文、离线优先定制版，面向 Windows，并与鲁科 Look 的离线审读产物配合使用。
 
-## 下载 2.2.1 公开预览版
+## 下载 2.2.2 公开预览版
 
-**这是未签名预览版，不是稳定版。** 2.2.1 不换基座，仍基于官方 PdfCraft `v0.23.2`，产品行为与 2.2.0 一致，改动集中在把简体中文界面补彻底：上游 zh-hans 语料里还缺 1,684 条界面字符串的中文行（没有行，界面就显示英文），本版逐条补齐并追加进 `luke.tsv`；另有 3 条上游有行却把英文原文抄成译文，在更正层改写（`Executive`→行政纸、`Backspace`→退格、受保护文件的打开提示）；工具栏抽屉与提示框的命令标题、工具抽屉的 26 个分组名，以及状态栏、脚本对话框、内容工具和 Look 审读面板里直接写在代码中的英文提示，也全部接入翻译系统。覆盖报告对简体中文是 **`0 missing` / 25 kept in English**（保留的是记号、产品名、按键名、纸张与色彩代号，不是漏翻）。MSI 体积几乎不变（100.4 MB），下载与前版同法。
+**这是未签名预览版，不是稳定版。** 2.2.2 不换基座，仍基于官方 PdfCraft `v0.23.2`，不改其它产品行为，只理顺顶栏与命令面板三处交互：顶栏宽搜索框改为「查找文本」入口（与 `Ctrl+F` 相同），在打开的文档里直接查找、不再打开命令面板（无文档时按钮置灰）；「查找工具和命令」换成紧邻的方形终端图标紧凑按钮，不再与查找文本同为放大镜（极窄窗口让位给「查找文本」，`Ctrl+K` 仍可开面板）；修复命令面板无匹配时提示文字重叠，改为一行「在全部工具中搜索“{text}”」回退行，回车或点选进入全部工具并带上查询词。2.2.1 的中文界面补齐继续有效（覆盖报告 `0 missing` / 25 kept in English）。下载与前版同法。
 
-产品显示版本 2.2，开始菜单与快捷方式名称仍是「鲁科 PDF 编辑器 2.2」；安装/更新版本是 2.2.1，可执行文件版本资源 2.2.1.0。安装目录仍是独立的 `Luke PDF Editor 2`，安装/升级标识不变，可从任何旧版（含 2.2.0、2.1.1、2.1.0、2.0.9 及更早）直接升级；保留中文、鲁科图标、独立安装身份与 2.0.3–2.2.0 的既有修复。包比上一版略大一点（MSI 100,421,632 → 100,458,496 字节）。**本轮未在本机实测安装/升级/卸载与缩略图生命周期**（构建环境不允许提权启动安装程序，须由你在自己的终端执行）；Windows 可能显示未知发布者或信誉提示；不要关闭系统防护，无法确认来源时不要运行。请备份重要 PDF，先用副本试用。中文 OCR 精度不作保证。
+产品显示版本 2.2，开始菜单与快捷方式名称仍是「鲁科 PDF 编辑器 2.2」；安装/更新版本是 2.2.2，可执行文件版本资源 2.2.2.0。安装目录仍是独立的 `Luke PDF Editor 2`，安装/升级标识不变，可从任何旧版（含 2.2.1、2.2.0、2.1.1、2.1.0、2.0.9 及更早）直接升级；保留中文、鲁科图标、独立安装身份与 2.0.3–2.2.1 的既有修复。包体积与上一版接近（MSI 100,458,496 → 100,454,400 字节）。**本轮未在本机实测安装/升级/卸载与缩略图生命周期**（构建环境不允许提权启动安装程序，须由你在自己的终端执行）；Windows 可能显示未知发布者或信誉提示；不要关闭系统防护，无法确认来源时不要运行。请备份重要 PDF，先用副本试用。中文 OCR 精度不作保证。
 
-- [2.2.1 版本说明与全部下载](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/tag/v2.2.1)
-- [Windows x64 安装版 MSI](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/download/v2.2.1/Luke-PDF-Editor-2.2.1-x64.msi)
-- [Windows x64 免安装版 ZIP](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/download/v2.2.1/Luke-PDF-Editor-2.2.1-portable-x64.zip)
+- [2.2.2 版本说明与全部下载](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/tag/v2.2.2)
+- [Windows x64 安装版 MSI](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/download/v2.2.2/Luke-PDF-Editor-2.2.2-x64.msi)
+- [Windows x64 免安装版 ZIP](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/download/v2.2.2/Luke-PDF-Editor-2.2.2-portable-x64.zip)
 - [源码快照与构建说明](SOURCE.md)
-- [完整性校验文件](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/download/v2.2.1/SHA256SUMS.txt)
+- [完整性校验文件](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/download/v2.2.2/SHA256SUMS.txt)
+- [保留的 2.2.1 历史版本](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/tag/v2.2.1)
 - [保留的 2.2.0 历史版本](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/tag/v2.2.0)
 - [保留的 2.1.1 历史版本](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/tag/v2.1.1)
 - [保留的 2.1.0 历史版本](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/tag/v2.1.0)
@@ -25,9 +26,9 @@
 
 安装版需要管理员权限，可选择父目录，程序使用其下独立的 `Luke PDF Editor 2` 文件夹。再次打开同一 MSI 可修复或卸载，也可从 Windows 已安装应用及开始菜单卸载。免安装版应完整解压到可写目录后运行 `pdfcraft.exe`，不要只复制一个 EXE。两种方式均不强改默认 PDF 应用。
 
-后续版本集中放在 Releases，无需逐人索取安装包。**已安装的 2.0.9 及之后的版本：网络可达时，在软件中点“检查更新”可以看到 2.2.1 并点“下载”**。已安装的 2.0.7 或 2.0.8 也可以被发现，但那两版的检查更新仍是 5 秒总超时、不读系统代理，失败时请从本页手动下载。2.0.3/2.0.4 的旧检查更新界面无法自行发现新版，请从本页手动下载。2.2.1 显示已是最新；将来通过同一渠道发布的新预览版也可被发现。程序不会自动下载安装。
+后续版本集中放在 Releases，无需逐人索取安装包。**已安装的 2.0.9 及之后的版本：网络可达时，在软件中点“检查更新”可以看到 2.2.2 并点“下载”**。已安装的 2.0.7 或 2.0.8 也可以被发现，但那两版的检查更新仍是 5 秒总超时、不读系统代理，失败时请从本页手动下载。2.0.3/2.0.4 的旧检查更新界面无法自行发现新版，请从本页手动下载。2.2.2 显示已是最新；将来通过同一渠道发布的新预览版也可被发现。程序不会自动下载安装。
 
-**手动更新步骤**：软件内“检查更新”→“下载”→选择 2.2.1 MSI（安装用户）或 ZIP（免安装用户）→核对 `SHA256SUMS.txt`→备份重要文档、保存并退出旧版→运行 MSI 按向导更新，或将 ZIP 完整解压至新文件夹运行。不要把免安装 ZIP 覆盖安装目录，不要同时运行两个版本。旧版免安装配置不要删除；升级前保留原包，安装失败时停止操作并保留系统日志。软件内下载按钮打开本仓库的对应版本页面，由用户选择下载和安装，不会静默执行安装器。即使检查更新失败，离线 PDF 功能不受影响。
+**手动更新步骤**：软件内“检查更新”→“下载”→选择 2.2.2 MSI（安装用户）或 ZIP（免安装用户）→核对 `SHA256SUMS.txt`→备份重要文档、保存并退出旧版→运行 MSI 按向导更新，或将 ZIP 完整解压至新文件夹运行。不要把免安装 ZIP 覆盖安装目录，不要同时运行两个版本。旧版免安装配置不要删除；升级前保留原包，安装失败时停止操作并保留系统日志。软件内下载按钮打开本仓库的对应版本页面，由用户选择下载和安装，不会静默执行安装器。即使检查更新失败，离线 PDF 功能不受影响。
 
 - [鲁科版本下载页](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases)
 - [Windows x64 公开预览更新索引](https://raw.githubusercontent.com/CommonerOfWestWall/luke-pdfcraft/main/updates/windows-x86_64.json)

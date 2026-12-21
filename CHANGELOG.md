@@ -1,5 +1,14 @@
 # 鲁科 PDF 编辑器发行记录
 
+## 2.2.2 — 2026-12-21 — 公开预览
+
+- **顶栏入口互换**：宽搜索框从「查找工具和命令」改为「查找文本」入口（绑定 `edit.find`，标签「查找文本」，中文带 `Ctrl+F` 提示），点击后打开当前文档的查找栏；无打开文档时按钮置灰。窄窗下退化为放大镜图标按钮，最小窗口（480×520）只保留「查找文本」。
+- **命令面板独立图标**：「查找工具和命令」改为紧邻的紧凑图标按钮，图标由 `search` 改为 `square-terminal`（方形终端），与查找文本不再共用放大镜；`compact_search` 阈值相应调整，极窄窗口下该按钮让位，`Ctrl+K` 仍可打开命令面板。
+- **修复无匹配命令提示重叠**：命令面板无匹配结果时不再显示会压住快捷键提示的「无匹配命令」，改为 `Search all tools for “{text}”` 回退行（中文「在全部工具中搜索“{text}”」，追加进 `luke.tsv` 并更新 `ATTRIBUTION.toml` 的 SHA-256，`xtask assets --write` 重新登记 143 仓库 / 24 依赖自带 / 22 构建时抓取）。选中回退行（回车或点击）后关闭面板、进入全部工具并带上查询词。两条新测试断言回退行存在、与提示行不重叠、点击后 `all_tools_query` 带入；顶栏入口另有集成测试（zh/en 两路）。
+- **版本位点**：`FILE_VERSION` 2.2.1.0 → 2.2.2.0（`apps/pdfcraft` 与 `apps/pdfcraft-cli` 两处）、`PRODUCT_BUILD_VERSION` 2.2.1 → 2.2.2、MSI `Product`/`UpgradeVersion` 2.2.2、更新检查 User-Agent 2.2.2、根 README 资源数字版本 2.2.2.0；产品显示版本仍是 2.2，开始菜单与快捷方式名仍是「鲁科 PDF 编辑器 2.2」，安装目录仍是 `Luke PDF Editor 2`，MajorUpgrade 检测低于 2.2.2 的旧版（含 2.2.1）。两个 exe 实测 `FileVersion 2.2.2.0` / `ProductVersion 2.2` / `ProductName 鲁科 PDF 编辑器`。
+- **门禁**：全量测试 **147 个测试程序 / 9,386 项通过 / 0 失败 / 45 忽略**；界面集成测试 `-p pdfcraft-ui-egui --test it` 1,635 项通过 / 0 失败 / 9 忽略，`ui-egui` 库测试 `--lib` 460 项通过 / 0 失败 / 1 忽略。缺译报告 `zh-hans 0 missing, 25 kept in English`；`cargo fmt --all -- --check`、`cargo xtask assets` 干净。`clippy --workspace --all-targets` 仍红，告警全部位于与上游 `v0.23.2` 逐字节相同的文件（本机 rustc 比上游发版时严），按既有判据不改上游文件。
+- **安装包与源码**：`build.ps1` 源码契约与 MSI 表契约 PASS（30 个载荷文件），`verify-payload.ps1` 30 个文件哈希一致且内置 CLI 可启动、离线模型可发现，免安装包 33 个归档文件哈希全一致、`test-portable.ps1` 9 项全 PASS。源码快照由干净提交 `c71961094` 导出（与构建提交同一提交，`dirtyWorkingTree false`），归档 2,003 条目、清单 2,002 文件。**未在本机实测安装/升级/卸载与缩略图生命周期**（构建环境不允许提权启动安装程序）；未签名，不自动下载或安装。
+
 ## 2.2.1 — 2026-12-17 — 公开预览
 
 - **把简体中文界面补彻底**：不换基座，仍是上游 `v0.23.2`（`1955e563`），产品行为与 2.2.0 一致，本版只改界面文案。上游 zh-hans 语料里还缺 1,684 条界面字符串的中文行（工具栏、面板、对话框与命令文案；没有行界面就显示英文），本版逐条补齐、追加进 `crates/ui-egui/src/i18n/luke.tsv`（累计 3,249 行）。另有 3 条上游有行却把英文原文抄成译文，新增进 `luke-override.tsv`：`Executive`→行政纸、`Backspace`→退格，以及受保护文件的打开提示「“{name}”受保护。请输入密码以打开。」。

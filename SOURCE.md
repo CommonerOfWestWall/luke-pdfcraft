@@ -1,12 +1,12 @@
-# 2.2.1 源码交付
+# 2.2.2 源码交付
 
-[下载冻结的产品源码 ZIP](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/download/v2.2.1/Luke-PDF-Editor-2.2.1-source.zip)，并用同一 Release 的 `SHA256SUMS.txt` 校验。逐文件清单另见 `source-manifest.json`（覆盖归档内除自身以外的每个条目），导出范围见压缩包内 `SOURCE-SNAPSHOT.md`。[上一版 2.2.0 快照](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/tag/v2.2.0)、2.1.1 及更早的独立保留，不覆盖。
+[下载冻结的产品源码 ZIP](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/download/v2.2.2/Luke-PDF-Editor-2.2.2-source.zip)，并用同一 Release 的 `SHA256SUMS.txt` 校验。逐文件清单另见 `source-manifest.json`（覆盖归档内除自身以外的每个条目），导出范围见压缩包内 `SOURCE-SNAPSHOT.md`。[上一版 2.2.1 快照](https://github.com/CommonerOfWestWall/luke-pdfcraft/releases/tag/v2.2.1)、2.2.0、2.1.1 及更早的独立保留，不覆盖。
 
 ## 它对应什么
 
 - 上游：[storytold/pdfcraft](https://github.com/storytold/pdfcraft)，基线标签 `v0.23.2`（`1955e563`，「Merge pull request #8927 from storytold/hotfix/pdfcraft-0.23.2-candidate」）。
-- 产品：鲁科 PDF 编辑器 2.2，构建/安装版本 2.2.1。本版不换基座，仍基于上游 `v0.23.2`；改动集中在补齐简体中文界面（`crates/ui-egui/src/i18n/luke.tsv` 追加 1,684 条、`luke-override.tsv` 新增 3 条，覆盖报告 `0 missing / 25 kept in English`）。
-- 二进制由干净工作树的产品树提交 `6a7e21ba5` 构建（`build-info.json` 记录 `dirtyWorkingTree false`）；源码 ZIP 是验收时冻结的产品工作树（产品树 HEAD `75e39cde2`），比构建提交多一条测试断言修正 `crates/ui-egui/tests/it/look_review.rs`（不在安装包载荷内），其余与构建输入同源；它不是本渠道仓库某次提交的构建产物。
+- 产品：鲁科 PDF 编辑器 2.2，构建/安装版本 2.2.2。本版不换基座，仍基于上游 `v0.23.2`；改动集中在顶栏与命令面板三处交互（顶栏「查找文本」入口、「查找工具和命令」改为方形终端图标紧凑按钮、命令面板无匹配改为「在全部工具中搜索“{text}”」回退行且不再重叠）。
+- 二进制由干净工作树的产品树提交 `c71961094` 构建（`build-info.json` 记录 `dirtyWorkingTree false`）；源码 ZIP 由同一提交的干净工作树导出（产品树 HEAD `c71961094`），与构建输入同源；它不是本渠道仓库某次提交的构建产物。
 - 未声称字节级可复现构建。渠道 `v2.2.1` 标签只固定发行说明与索引，不是产品源码提交。GitHub 自动生成的 “Source code” 仅含渠道文件；**编译请取上述显式 source.zip 资产**。
 
 ## 包含与排除
@@ -15,7 +15,7 @@
 
 ## 依赖变化
 
-本版不换基座，依赖与 2.2.0 相同：`craft-libs` rev `9888a58`，`craft-i18n` 语料按 `craft-i18n.rev`（`866aff71`）取得。锁文件随源码包一并交付。
+本版不换基座，依赖与 2.2.1 相同：`craft-libs` rev `9888a58`，`craft-i18n` 语料按 `craft-i18n.rev`（`866aff71`）取得。锁文件随源码包一并交付。
 
 构建遵循源码中的 Cargo 工具链及打包说明。完整发行还依赖固定版本的开放字体输入、craft-i18n 语料目录（`CRAFT_I18N_DIR`，缺失会直接构建失败而不是打出纯英文界面）和本机 Windows/WiX 构建环境；不会把系统字体复制进源码包。离线 OCR 模型的获取/许可见打包文档和归因表。源码归档不等于完整依赖离线镜像。
 
